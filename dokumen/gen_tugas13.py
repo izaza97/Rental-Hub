@@ -13,8 +13,8 @@ from reportlab.platypus import (
 OUTPUT = "/home/user/Rental-Hub/dokumen/[Tugas 13] Manajemen Proyek Perangkat Lunak.pdf"
 
 MEMBERS = [
-    "Muhamaad Abdur Rozak H (202343501530)",
-    "Muhammad Izaz Zauhair Suyono (202343501531)",
+    "Muhammad Abdur Rozak Hutagalung (202343501530)",
+    "Muhammad I'zaz Zauhair Suyono (202343501531)",
     "Dimas Prasetyo (202343501576)",
 ]
 
