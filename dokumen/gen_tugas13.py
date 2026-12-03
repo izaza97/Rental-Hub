@@ -14,7 +14,7 @@ OUTPUT = "/home/user/Rental-Hub/dokumen/[Tugas 13] Manajemen Proyek Perangkat Lu
 
 MEMBERS = [
     "Muhamaad Abdur Rozak H (202343501530)",
-    "Muhammad Izaz. Zauhair Suyono (202343501531)",
+    "Muhammad Izaz Zauhair Suyono (202343501531)",
     "Dimas Prasetyo (202343501576)",
 ]
 
