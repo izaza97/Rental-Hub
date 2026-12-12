@@ -1,0 +1,61 @@
+{
+  "name": "ps-rental-hub-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jendela desktop (Electron) untuk PS Rental Hub — portal pelanggan dan admin/back-office.",
+  "main": "electron/main.js",
+  "author": "Kelompok 12 — UNINDRA",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron .",
+    "build:next": "node scripts/build-next.mjs",
+    "pack": "npm run build:next && electron-builder --dir",
+    "dist": "npm run build:next && electron-builder",
+    "dist:win": "npm run build:next && electron-builder --win",
+    "dist:linux": "npm run build:next && electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^34.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "id.unindra.psrentalhub",
+    "productName": "PS Rental Hub",
+    "copyright": "© 2026 Kelompok 12 — UNINDRA",
+    "directories": {
+      "app": ".",
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "next-apps/client",
+        "to": "next/client"
+      },
+      {
+        "from": "next-apps/admin",
+        "to": "next/admin"
+      }
+    ],
+    "compression": "maximum",
+    "npmRebuild": false,
+    "win": {
+      "target": ["zip", "portable"],
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "icon": "assets/icon.png",
+      "category": "Utility"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "icon": "assets/icon.png"
+    },
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}"
+  }
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PS Rental Hub — Konfigurasi</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070d1a;
+      --panel: #0e1a2e;
+      --panel-2: #12223c;
+      --line: #223455;
+      --text: #e9eefc;
+      --muted: #93a4c3;
+      --accent: #3b82f6;
+      --accent-2: #2563eb;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #fb7185;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 620px at 12% -10%, rgba(37, 99, 235, 0.30), transparent 60%),
+        radial-gradient(900px 520px at 105% 0%, rgba(14, 165, 233, 0.16), transparent 55%),
+        linear-gradient(160deg, #070d1a 0%, #0a1326 55%, #070d1a 100%);
+      display: flex;
+      flex-direction: column;
+    }
+    .app { width: min(860px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 26px; flex: 1; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .mark {
+      width: 54px; height: 54px; border-radius: 16px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, #2563eb, #1d4ed8 55%, #1e40af);
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+      font-weight: 900; font-size: 22px; letter-spacing: 0.5px;
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.3px; }
+    .subtitle { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .badge {
+      margin-left: auto; font-size: 10.5px; font-weight: 800; letter-spacing: 1.4px;
+      color: #bfdbfe; background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 7px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(18, 34, 60, 0.94), rgba(13, 24, 44, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .intro { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    .intro strong { color: #dbeafe; font-weight: 700; }
+    .banner {
+      display: flex; gap: 10px; align-items: flex-start;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.09);
+      color: #fde68a; border-radius: 12px;
+      padding: 12px 14px; font-size: 12.5px; line-height: 1.55; margin-bottom: 18px;
+    }
+    .banner[hidden] { display: none; }
+    .field { margin-bottom: 16px; }
+    .field label { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 700; color: #dbe7ff; margin-bottom: 7px; }
+    .tag {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      color: #93c5fd; background: rgba(59, 130, 246, 0.14);
+      border-radius: 5px; padding: 2px 6px;
+    }
+    .tag.optional { color: #cbd5e1; background: rgba(148, 163, 184, 0.12); }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 12px 13px; border-radius: 11px;
+      border: 1px solid var(--line); background: #0a1528; color: var(--text);
+      font-size: 13px; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus { border-color: rgba(96, 165, 250, 0.85); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
+    input::placeholder { color: #5b6d8f; }
+    .hint { margin: 7px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+    .hint code { color: #bfdbfe; background: rgba(59, 130, 246, 0.12); padding: 1px 5px; border-radius: 5px; font-size: 11px; }
+    details { margin: 22px 0 4px; border-top: 1px solid rgba(34, 52, 85, 0.7); padding-top: 16px; }
+    summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: #cbd9f3; list-style: none; display: flex; align-items: center; gap: 8px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "+"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; background: rgba(59,130,246,0.14); color: #93c5fd; font-size: 14px; line-height: 1; }
+    details[open] summary::before { content: "−"; }
+    .secret-row { display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; }
+    .secret-row label { margin: 0; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .switch { position: relative; width: 38px; height: 22px; flex: 0 0 auto; }
+    .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .switch span { position: absolute; inset: 0; border-radius: 999px; background: #1c2b47; border: 1px solid var(--line); transition: background 0.15s; pointer-events: none; }
+    .switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #94a3b8; transition: transform 0.15s, background 0.15s; }
+    .switch input:checked + span { background: rgba(59, 130, 246, 0.45); border-color: rgba(96, 165, 250, 0.7); }
+    .switch input:checked + span::after { transform: translateX(16px); background: #dbeafe; }
+    .status { margin-top: 18px; border-radius: 12px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; border: 1px solid transparent; }
+    .status[hidden] { display: none; }
+    .status.ok { color: #a7f3d0; background: rgba(52, 211, 153, 0.09); border-color: rgba(52, 211, 153, 0.32); }
+    .status.warn { color: #fde68a; background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.3); }
+    .status.info { color: #bfdbfe; background: rgba(59, 130, 246, 0.08); border-color: rgba(59, 130, 246, 0.28); }
+    .error { margin-top: 16px; border-radius: 12px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: #fecdd3; background: rgba(251, 113, 133, 0.09); border: 1px solid rgba(251, 113, 133, 0.35); }
+    .error[hidden] { display: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
+    button {
+      font: inherit; font-size: 13px; font-weight: 700; border-radius: 11px;
+      border: 1px solid transparent; padding: 11px 18px; cursor: pointer;
+      transition: transform 0.08s, filter 0.15s, background 0.15s;
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    .primary { color: #fff; background: linear-gradient(180deg, #3b82f6, #2563eb); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28); }
+    .primary:hover { filter: brightness(1.06); }
+    .ghost { color: #cbd9f3; background: rgba(148, 163, 184, 0.08); border-color: var(--line); }
+    .ghost:hover { background: rgba(148, 163, 184, 0.14); }
+    .link-btn { color: #93c5fd; background: none; border: none; padding: 11px 4px; text-decoration: underline; text-underline-offset: 3px; }
+    .link-btn:hover { color: #bfdbfe; }
+    .note { margin-top: 18px; color: #7f92b5; font-size: 11px; line-height: 1.6; display: flex; gap: 8px; align-items: flex-start; }
+    .note svg { flex: 0 0 auto; margin-top: 1px; }
+    code.path { color: #bfdbfe; }
+    @media (max-width: 620px) {
+      .app { width: calc(100% - 24px); padding-top: 20px; }
+      header { gap: 12px; }
+      .badge { display: none; }
+      .card { padding: 18px; border-radius: 18px; }
+      h1 { font-size: 20px; }
+      .mark { width: 46px; height: 46px; border-radius: 13px; font-size: 19px; }
+      .actions button { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="mark">PS</div>
+      <div>
+        <h1>PS Rental Hub — Aplikasi Desktop</h1>
+        <p class="subtitle">Hubungkan aplikasi ke database Supabase Anda, lalu gunakan portal pelanggan dan panel admin langsung dari komputer.</p>
+      </div>
+      <div class="badge" id="mode-badge">PENDAFTARAN</div>
+    </header>
+
+    <main class="card">
+      <p class="intro">
+        Aplikasi desktop menjalankan <strong>Portal Pelanggan</strong> dan <strong>Admin/Back-Office</strong>
+        secara lokal pada komputer Anda. Kedua aplikasi menggunakan satu database PostgreSQL Supabase.
+        Masukkan connection string dari Supabase — kredensial hanya disimpan di mesin ini.
+      </p>
+
+      <div class="banner" id="build-warning" hidden>
+        <span aria-hidden="true">⚠</span>
+        <span>Build Next.js wrapper belum tersedia di folder ini. Jalankan <code>npm run build:next</code> di folder <code>desktop</code> sebelum menyimpan konfigurasi (mode pengembangan).</span>
+      </div>
+
+      <form id="config-form" novalidate>
+        <div class="field">
+          <label for="database-url">DATABASE_URL <span class="tag">wajib</span></label>
+          <input id="database-url" name="databaseUrl" type="password" autocomplete="off" spellcheck="false"
+                 placeholder="postgresql://postgres.xxxx:password@aws-0-xx.pooler.supabase.com:6543/postgres" />
+          <p class="hint">
+            Supabase → <strong>Settings → Database → Connection string</strong>. Pilih tipe
+            <code>Session pooler</code> (port <code>6543</code>) untuk koneksi dari desktop.
+            Contoh: <code>postgresql://postgres.&lt;project-ref&gt;:&lt;password&gt;@aws-0-&lt;region&gt;.pooler.supabase.com:6543/postgres</code>.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="auth-secret">AUTH_SECRET <span class="tag optional">opsional</span></label>
+          <input id="auth-secret" name="authSecret" type="password" autocomplete="off" spellcheck="false"
+                 placeholder="Kosongkan untuk menggunakan secret bawaan proyek" />
+          <p class="hint">Secret untuk menyandikan sesi login admin. Disarankan diisi dengan string acak (minimal 16 karakter) pada deployment sungguh-sungguh.</p>
+        </div>
+
+        <details>
+          <summary>Konfigurasi Supabase tambahan (opsional)</summary>
+          <p class="hint" style="margin-top: 12px;">
+            Nilai ini disimpan untuk kompatibilitas dengan <code>.env.example</code>. Build desktop saat ini
+            mengakses data melalui <code>DATABASE_URL</code>.
+          </p>
+          <div class="field" style="margin-top: 16px;">
+            <label for="supabase-url">NEXT_PUBLIC_SUPABASE_URL</label>
+            <input id="supabase-url" name="supabaseUrl" type="text" autocomplete="off" spellcheck="false" placeholder="https://xxxxxxxx.supabase.co" />
+          </div>
+          <div class="field">
+            <label for="anon-key">NEXT_PUBLIC_SUPABASE_ANON_KEY</label>
+            <input id="anon-key" name="anonKey" type="password" autocomplete="off" spellcheck="false" placeholder="eyJhbGciOi..." />
+          </div>
+          <div class="field">
+            <label for="service-role-key">SUPABASE_SERVICE_ROLE_KEY</label>
+            <input id="service-role-key" name="serviceRoleKey" type="password" autocomplete="off" spellcheck="false" placeholder="eyJhbGciOi..." />
+          </div>
+        </details>
+
+        <div class="secret-row">
+          <label class="switch">
+            <input type="checkbox" id="show-secrets" />
+            <span></span>
+          </label>
+          <label for="show-secrets">Tampilkan nilai sensitif (database password, secret)</label>
+        </div>
+
+        <div class="status" id="status" hidden></div>
+        <div class="error" id="error" hidden></div>
+
+        <div class="actions">
+          <button class="primary" id="submit-btn" type="submit">Simpan &amp; Mulai Aplikasi</button>
+          <button class="ghost" id="cancel-btn" type="button" hidden>Tutup</button>
+          <button class="link-btn" id="docs-btn" type="button">Cara mendapatkan connection string →</button>
+        </div>
+      </form>
+
+      <p class="note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Konfigurasi disimpan di <code class="path" id="config-path">…</code> dengan izin khusus pengguna. Aplikasi tidak mengirim kredensial ke mana pun selain Supabase.</span>
+      </p>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode') === 'settings' ? 'settings' : 'setup';
+      const bridge = window.desktopBridge;
+      const webMode = !bridge;
+
+      // Mode Electron memakai IPC; mode web (bundle portabel) memakai REST
+      // kecil yang diproses config-server.js.
+      async function apiLoadConfig() {
+        if (bridge) return bridge.loadConfig();
+        const response = await fetch('/config', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Gagal membaca konfigurasi.');
+        return response.json();
+      }
+      async function apiSaveConfig(config) {
+        if (bridge) return bridge.saveConfig(config);
+        const response = await fetch('/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(config),
+        });
+        if (!response.ok) {
+          const detail = await response.text();
+          return { ok: false, errors: [detail || 'Gagal menyimpan konfigurasi.'] };
+        }
+        return { ok: true };
+      }
+      const form = document.getElementById('config-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const cancelBtn = document.getElementById('cancel-btn');
+      const docsBtn = document.getElementById('docs-btn');
+      const statusEl = document.getElementById('status');
+      const errorEl = document.getElementById('error');
+      const buildWarning = document.getElementById('build-warning');
+      const modeBadge = document.getElementById('mode-badge');
+      const configPathEl = document.getElementById('config-path');
+      const showSecrets = document.getElementById('show-secrets');
+      const inputs = {
+        databaseUrl: document.getElementById('database-url'),
+        authSecret: document.getElementById('auth-secret'),
+        supabaseUrl: document.getElementById('supabase-url'),
+        anonKey: document.getElementById('anon-key'),
+        serviceRoleKey: document.getElementById('service-role-key'),
+      };
+      const secretInputs = [inputs.databaseUrl, inputs.authSecret, inputs.anonKey, inputs.serviceRoleKey];
+
+      let busy = false;
+      let lastHealth = null;
+
+      if (mode === 'settings') {
+        modeBadge.textContent = 'KONFIGURASI';
+        cancelBtn.hidden = false;
+        submitBtn.textContent = 'Simpan & Restart';
+        document.querySelector('h1').textContent = 'Pengaturan Koneksi — PS Rental Hub';
+      }
+
+      function setStatus(message, kind = 'info') {
+        statusEl.hidden = false;
+        statusEl.className = `status ${kind}`;
+        statusEl.textContent = message;
+      }
+      function clearStatus() {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+      }
+      function setError(message) {
+        errorEl.hidden = false;
+        errorEl.textContent = message;
+      }
+      function clearError() {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+      }
+      function setBusy(value) {
+        busy = value;
+        submitBtn.disabled = value;
+        submitBtn.textContent = value ? 'Menyimpan…' : (mode === 'settings' ? 'Simpan & Restart' : 'Simpan & Mulai Aplikasi');
+      }
+      function fill(config) {
+        inputs.databaseUrl.value = config.databaseUrl || '';
+        inputs.authSecret.value = config.authSecret || '';
+        inputs.supabaseUrl.value = config.supabaseUrl || '';
+        inputs.anonKey.value = config.anonKey || '';
+        inputs.serviceRoleKey.value = config.serviceRoleKey || '';
+      }
+      function collect() {
+        return {
+          databaseUrl: inputs.databaseUrl.value.trim(),
+          authSecret: inputs.authSecret.value.trim(),
+          supabaseUrl: inputs.supabaseUrl.value.trim(),
+          anonKey: inputs.anonKey.value.trim(),
+          serviceRoleKey: inputs.serviceRoleKey.value.trim(),
+        };
+      }
+
+      showSecrets.addEventListener('change', () => {
+        const reveal = showSecrets.checked;
+        for (const input of secretInputs) input.type = reveal ? 'text' : 'password';
+      });
+
+      docsBtn.addEventListener('click', () => {
+        if (bridge?.openExternal) {
+          void bridge.openExternal('https://supabase.com/docs/guides/database/connecting-to-postgres');
+        }
+      });
+
+      cancelBtn.addEventListener('click', () => window.close());
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (busy) return;
+        clearError();
+        clearStatus();
+
+        const payload = collect();
+        if (!payload.databaseUrl) {
+          setError('DATABASE_URL wajib diisi.');
+          inputs.databaseUrl.focus();
+          return;
+        }
+        if (!/^postgres(ql)?:\/\/\S+/i.test(payload.databaseUrl)) {
+          setError('DATABASE_URL harus diawali postgres:// atau postgresql://.');
+          inputs.databaseUrl.focus();
+          return;
+        }
+
+        setBusy(true);
+        try {
+          if (!bridge) throw new Error('IPC bridge tidak tersedia. Jalankan aplikasi lewat Electron, bukan browser.');
+          const result = await apiSaveConfig(payload);
+          if (!result.ok) {
+            setError((result.errors || ['Gagal menyimpan konfigurasi.']).join(' '));
+            setBusy(false);
+            return;
+          }
+          lastHealth = result.health || null;
+          if (webMode && mode === 'setup') {
+            setStatus('Konfigurasi tersimpan. Server sedang dimulai; halaman akan dibuka otomatis.', 'ok');
+            setBusy(false);
+            window.setTimeout(() => {
+              window.location.href = 'http://127.0.0.1:3000/';
+            }, 4000);
+            return;
+          }
+          if (mode === 'settings') {
+            const dbState = lastHealth
+              ? (lastHealth.client?.ok && lastHealth.admin?.ok
+                  ? 'Database terhubung.'
+                  : 'Database belum terhubung — pastikan DATABASE_URL benar dan proyek Supabase aktif.')
+              : '';
+            setStatus(
+              `Server aktif — Portal Pelanggan :${result.ports?.client ?? '—'} · Admin :${result.ports?.admin ?? '—'}. ${dbState} Klik "Tutup" untuk kembali ke aplikasi.`,
+              lastHealth && lastHealth.client?.ok && lastHealth.admin?.ok ? 'ok' : 'warn',
+            );
+            setBusy(false);
+          }
+          // Pada mode setup, jendela akan ditutup dan aplikasi terbuka otomatis.
+        } catch (error) {
+          setError(error?.message || 'Gagal menyimpan konfigurasi.');
+          setBusy(false);
+        }
+      });
+
+      async function init() {
+        if (!bridge) {
+          setError('IPC bridge tidak tersedia. Jalankan aplikasi lewat Electron, bukan melalui browser biasa.');
+          return;
+        }
+        try {
+          const data = await apiLoadConfig();
+          fill(data);
+          if (data.configPath) configPathEl.textContent = data.configPath;
+          if (data.buildReady === false) buildWarning.hidden = false;
+
+          if (mode === 'settings') {
+            const ports = data.ports || {};
+            setStatus(
+              `Status server: ${data.running ? 'aktif' : 'tidak aktif'} — Portal Pelanggan :${ports.client ?? '—'} · Admin :${ports.admin ?? '—'}. Ubah konfigurasi lalu klik “Simpan & Restart”.`,
+              data.running ? 'ok' : 'warn',
+            );
+          } else if (!data.databaseUrl && data.envHint?.databaseUrl) {
+            inputs.databaseUrl.value = data.envHint.databaseUrl;
+            setStatus('Terdeteksi nilai dari file .env.local di repositori. Tinjau sebelum menyimpan.', 'info');
+          }
+        } catch (error) {
+          setError(error?.message || 'Tidak bisa membaca konfigurasi aplikasi.');
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

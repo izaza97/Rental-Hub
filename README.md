@@ -65,6 +65,35 @@ Rental-Hub/
 
 ---
 
+## Aplikasi Desktop (Electron)
+
+Repo ini siap dikemas sebagai aplikasi desktop native. Wrapper Electron berjalan
+Portal Pelanggan (port 3000) dan Admin/Back-Office (port 3001) sebagai server
+lokal, lalu menampilkannya dalam jendela desktop.
+
+```bash
+cd desktop
+npm install
+npm run build:next
+npm run dev
+```
+
+Pertama kali aplikasi terbuka, isi connection string Supabase di layar
+pengaturan; kredensial disimpan di folder `userData` mesin lokal. Untuk
+membuat paket instalasi:
+
+```bash
+cd desktop
+npm run dist:win     # ZIP + portable .exe
+npm run dist:linux   # AppImage + .deb
+```
+
+Hasil keluar di `desktop/dist/`. Detail lengkap: **[desktop/README.md](desktop/README.md)**.
+
+> Proyek ini Next.js/JavaScript — bukan Java. Bundling desktop-nya dilakukan
+> dengan Electron, bukan `javac`; meng-compile ulang dengan Java berarti menulis
+> ulang seluruh aplikasi.
+
 ## Deploy ke Vercel
 
 Ringkasnya: buat **2 project Vercel** dari repo ini dengan Root Directory
